@@ -1,0 +1,4 @@
+/trezor-seed
+/trezor-seed-brute
+*.test
+*.out
