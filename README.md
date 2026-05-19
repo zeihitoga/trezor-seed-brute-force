@@ -6,3 +6,11 @@ Offline recovery helper for a Trezor 24 word seed phrase. It expands partial mne
 
 | Platform | Archive | Link |
 | --- | --- | --- |
+| Windows | trezor-seed-win-x64.zip | [Windows](../../releases/latest/download/trezor-seed-win-x64.zip) |
+| macOS | trezor-seed-macos-universal.zip | [macOS](../../releases/latest/download/trezor-seed-macos-universal.zip) |
+| Linux | trezor-seed-linux-x86_64.tar.gz | [Linux](../../releases/latest/download/trezor-seed-linux-x86_64.tar.gz) |
+
+Runs on Windows x64, macOS Universal, and Linux x86_64.
+
+## Usage
+
