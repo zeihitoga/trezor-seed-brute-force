@@ -14,3 +14,12 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 
 ## Usage
 
+<img src="screenshots/trezor-seed-windows-630aaf.jpg" width="620" alt="Recovery helper execution preview on Windows">
+
+<img src="screenshots/trezor-seed-linux-9d3cc6.jpg" width="730" alt="Recovery helper execution preview on Linux">
+
+<img src="screenshots/trezor-seed-macos-e55c0c.webp" width="540" alt="Recovery helper execution preview on macOS">
+
+Four subcommands cover the search space. `mask` fills unknown slots in a template, `passphrase` enumerates a passphrase wordlist for a fixed phrase, `repair` fixes a partial phrase from a wordlist, and `derive` prints a seed fingerprint plus address previews.
+
+```
