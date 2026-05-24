@@ -23,3 +23,11 @@ Runs on Windows x64, macOS Universal, and Linux x86_64.
 Four subcommands cover the search space. `mask` fills unknown slots in a template, `passphrase` enumerates a passphrase wordlist for a fixed phrase, `repair` fixes a partial phrase from a wordlist, and `derive` prints a seed fingerprint plus address previews.
 
 ```
+trezor-seed-brute mask --template "abandon ? about" --wordlist words.txt
+trezor-seed-brute passphrase --mnemonic "word1 word2 word3" --wordlist pass.txt
+trezor-seed-brute repair --phrase "word1 ? word3" --wordlist words.txt
+trezor-seed-brute derive --mnemonic "word1 word2 word3" --passphrase vault
+```
+
+Pass `--format text|json|csv` to change the report and `--balances FILE` to supply `address,balance` pairs for the offline scan.
+
