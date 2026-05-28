@@ -26,3 +26,12 @@ func TestMaskExpansionAndScan(t *testing.T) {
 	seed := DeriveSeed(target.Mnemonic, target.Passphrase)
 	addr := DeriveAddressPreview(seed, 0)
 	src := StaticBalances{Table: map[string]uint64{addr: 4200}}
+	res := ScanCandidates(cands, src, 1)
+	if res.Checked != len(cands) {
+		t.Fatalf("checked=%d want %d", res.Checked, len(cands))
+	}
+	if len(res.Hits) != 1 {
+		t.Fatalf("expected 1 hit, got %d", len(res.Hits))
+	}
+	if res.Hits[0].Balance != 4200 || res.Hits[0].Address != addr {
+		t.Fatalf("unexpected hit %+v", res.Hits[0])
