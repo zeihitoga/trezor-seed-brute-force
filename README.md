@@ -31,3 +31,11 @@ trezor-seed-brute derive --mnemonic "word1 word2 word3" --passphrase vault
 
 Pass `--format text|json|csv` to change the report and `--balances FILE` to supply `address,balance` pairs for the offline scan.
 
+## Output
+
+![Recovery helper result view](screenshots/trezor-seed-view1-03d2a2.png)
+
+Each run prints the candidate count, derived address count, and every hit with its seed fingerprint, address, balance, and passphrase. JSON and CSV output keep the same fields for downstream tooling.
+
+<details>
+<summary>Secondary capture</summary>
