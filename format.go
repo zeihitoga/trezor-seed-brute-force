@@ -24,3 +24,12 @@ func ParseReportFormat(s string) (ReportFormat, error) {
 	case "", "text", "txt":
 		return FormatText, nil
 	case "json":
+		return FormatJSON, nil
+	case "csv":
+		return FormatCSV, nil
+	default:
+		return "", fmt.Errorf("unsupported format %q, expected text, json or csv", s)
+	}
+}
+
+// SortHits orders hits by descending balance then by address for stable output.
