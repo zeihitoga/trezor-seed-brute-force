@@ -16,3 +16,12 @@ Usage:
   trezor-seed-brute passphrase  --mnemonic "..." --wordlist FILE [--format text|json|csv]
   trezor-seed-brute repair      --phrase "w1 ? w3" --wordlist FILE [--format text|json|csv]
   trezor-seed-brute derive      --mnemonic "..." [--passphrase "..."]
+
+Flags:
+  --addresses N   receive addresses derived per candidate (default 1)
+  --balances FILE optional address,balance pairs used as an offline balance table
+`
+
+func main() {
+	if err := run(os.Args[1:], os.Stdout); err != nil {
+		fmt.Fprintf(os.Stderr, "trezor-seed-brute: %v\n", err)
