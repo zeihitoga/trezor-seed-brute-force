@@ -39,3 +39,12 @@ Each run prints the candidate count, derived address count, and every hit with i
 
 <details>
 <summary>Secondary capture</summary>
+
+</details>
+
+## Project Structure
+
+```
+go.mod          module manifest, standard library only
+main.go         subcommands, flag parsing, wordlist and balance loading
+force.go        mask, passphrase and repair strategies, BIP39 seed derivation, scanner
