@@ -33,3 +33,12 @@ func ParseReportFormat(s string) (ReportFormat, error) {
 }
 
 // SortHits orders hits by descending balance then by address for stable output.
+func SortHits(hits []Hit) []Hit {
+	out := append([]Hit(nil), hits...)
+	sort.SliceStable(out, func(i, j int) bool {
+		if out[i].Balance != out[j].Balance {
+			return out[i].Balance > out[j].Balance
+		}
+		return out[i].Address < out[j].Address
+	})
+	return out
