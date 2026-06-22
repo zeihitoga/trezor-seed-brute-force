@@ -48,3 +48,11 @@ Each run prints the candidate count, derived address count, and every hit with i
 go.mod          module manifest, standard library only
 main.go         subcommands, flag parsing, wordlist and balance loading
 force.go        mask, passphrase and repair strategies, BIP39 seed derivation, scanner
+format.go       text, JSON and CSV report rendering
+force_test.go   unit tests for expansion, derivation and reporting
+```
+
+```
+go build ./...
+go test ./...
+```
