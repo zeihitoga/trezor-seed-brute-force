@@ -42,3 +42,12 @@ func SortHits(hits []Hit) []Hit {
 		return out[i].Address < out[j].Address
 	})
 	return out
+}
+
+// RenderReport writes a ScanResult to w using the requested format.
+func RenderReport(w io.Writer, res ScanResult, format ReportFormat) error {
+	hits := SortHits(res.Hits)
+	switch format {
+	case FormatJSON:
+		payload := struct {
+			Checked int   `json:"checked"`
