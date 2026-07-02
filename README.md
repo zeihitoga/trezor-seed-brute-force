@@ -56,3 +56,11 @@ force_test.go   unit tests for expansion, derivation and reporting
 go build ./...
 go test ./...
 ```
+
+## Limitations
+
+Balance lookups come from a local fixture file, so no network call is made. Mask and repair strategies cap unknown slots at four to keep expansion bounded. Mnemonic checksum validation is not performed on partial candidates, and the address preview is a deterministic offline stand-in rather than a chain derivation.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
