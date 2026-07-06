@@ -35,3 +35,12 @@ func TestMaskExpansionAndScan(t *testing.T) {
 	}
 	if res.Hits[0].Balance != 4200 || res.Hits[0].Address != addr {
 		t.Fatalf("unexpected hit %+v", res.Hits[0])
+	}
+}
+
+func TestPassphraseExpansionAndReport(t *testing.T) {
+	mnemonic := "abandon ability able about abandon ability able about abandon ability able about"
+	if err := ValidateMnemonicShape(mnemonic); err != nil {
+		t.Fatalf("shape validation failed: %v", err)
+	}
+	cands, err := PassphraseStrategy{Mnemonic: mnemonic, Wordlist: []string{"vault", "vault"}}.ExpandPassphrases()
