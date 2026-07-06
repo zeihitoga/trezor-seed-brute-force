@@ -51,3 +51,12 @@ func RenderReport(w io.Writer, res ScanResult, format ReportFormat) error {
 	case FormatJSON:
 		payload := struct {
 			Checked int   `json:"checked"`
+			Derived int   `json:"derived"`
+			Hits    []Hit `json:"hits"`
+		}{
+			Checked: res.Checked,
+			Derived: res.Derived,
+			Hits:    hits,
+		}
+		if payload.Hits == nil {
+			payload.Hits = []Hit{}
