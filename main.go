@@ -25,3 +25,12 @@ Flags:
 func main() {
 	if err := run(os.Args[1:], os.Stdout); err != nil {
 		fmt.Fprintf(os.Stderr, "trezor-seed-brute: %v\n", err)
+		os.Exit(1)
+	}
+}
+
+func run(args []string, out *os.File) error {
+	if len(args) == 0 {
+		fmt.Fprint(out, usageText)
+		return nil
+	}
