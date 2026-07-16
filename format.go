@@ -60,3 +60,12 @@ func RenderReport(w io.Writer, res ScanResult, format ReportFormat) error {
 		}
 		if payload.Hits == nil {
 			payload.Hits = []Hit{}
+		}
+		enc := json.NewEncoder(w)
+		enc.SetIndent("", "  ")
+		return enc.Encode(payload)
+	case FormatCSV:
+		cw := csv.NewWriter(w)
+		if err := cw.Write([]string{"fingerprint", "address", "balance", "passphrase", "mnemonic"}); err != nil {
+			return err
+		}
