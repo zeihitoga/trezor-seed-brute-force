@@ -43,3 +43,12 @@ func run(args []string, out *os.File) error {
 		return runMask(args[1:], out)
 	case "passphrase":
 		return runPassphrase(args[1:], out)
+	case "repair":
+		return runRepair(args[1:], out)
+	case "derive":
+		return runDerive(args[1:], out)
+	default:
+		return fmt.Errorf("unknown subcommand %q", sub)
+	}
+}
+
