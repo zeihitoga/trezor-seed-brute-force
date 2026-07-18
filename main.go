@@ -34,3 +34,12 @@ func run(args []string, out *os.File) error {
 		fmt.Fprint(out, usageText)
 		return nil
 	}
+	sub := args[0]
+	switch sub {
+	case "help", "-h", "--help":
+		fmt.Fprint(out, usageText)
+		return nil
+	case "mask":
+		return runMask(args[1:], out)
+	case "passphrase":
+		return runPassphrase(args[1:], out)
