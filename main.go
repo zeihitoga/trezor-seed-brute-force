@@ -52,3 +52,11 @@ func run(args []string, out *os.File) error {
 	}
 }
 
+func loadWordlist(path string) ([]string, error) {
+	if path == "" {
+		return nil, errors.New("--wordlist is required")
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("open wordlist: %w", err)
+	}
