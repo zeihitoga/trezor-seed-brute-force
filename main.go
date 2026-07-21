@@ -60,3 +60,12 @@ func loadWordlist(path string) ([]string, error) {
 	if err != nil {
 		return nil, fmt.Errorf("open wordlist: %w", err)
 	}
+	defer f.Close()
+	var words []string
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
+	for sc.Scan() {
+		line := strings.TrimSpace(sc.Text())
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
