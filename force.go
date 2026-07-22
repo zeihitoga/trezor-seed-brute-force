@@ -15,3 +15,12 @@ import (
 type Candidate struct {
 	Mnemonic   string
 	Passphrase string
+}
+
+// MaskStrategy expands a phrase template such as "word1 ? word3" into a list
+// of candidate mnemonics. A question mark is a single unknown word slot.
+type MaskStrategy struct {
+	Template string
+	Wordlist []string
+}
+
