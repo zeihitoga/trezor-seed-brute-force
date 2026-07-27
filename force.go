@@ -24,3 +24,12 @@ type MaskStrategy struct {
 	Wordlist []string
 }
 
+// PassphraseStrategy enumerates an unknown BIP39 passphrase from a wordlist.
+type PassphraseStrategy struct {
+	Mnemonic string
+	Wordlist []string
+}
+
+// WordlistStrategy repairs a phrase where one or more positions are unknown and
+// draws replacement words from a caller supplied BIP39 wordlist.
+type WordlistStrategy struct {
