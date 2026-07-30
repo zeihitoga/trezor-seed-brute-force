@@ -44,3 +44,13 @@ func TestPassphraseExpansionAndReport(t *testing.T) {
 		t.Fatalf("shape validation failed: %v", err)
 	}
 	cands, err := PassphraseStrategy{Mnemonic: mnemonic, Wordlist: []string{"vault", "vault"}}.ExpandPassphrases()
+	if err != nil {
+		t.Fatalf("expand passphrases: %v", err)
+	}
+	if len(cands) != 2 {
+		t.Fatalf("expected empty passphrase plus one unique word, got %d", len(cands))
+	}
+	if cands[0].Passphrase != "" || cands[1].Passphrase != "vault" {
+		t.Fatalf("unexpected passphrase order %+v", cands)
+	}
+
