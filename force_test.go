@@ -63,3 +63,12 @@ func TestPassphraseExpansionAndReport(t *testing.T) {
 	res := ScanCandidates(cands, StaticBalances{Table: map[string]uint64{addr: 7}}, 1)
 	var buf bytes.Buffer
 	if err := RenderReport(&buf, res, FormatJSON); err != nil {
+		t.Fatalf("render report: %v", err)
+	}
+	if !strings.Contains(buf.String(), addr) {
+		t.Fatalf("json report missing address %s: %s", addr, buf.String())
+	}
+	if _, err := ParseReportFormat("yaml"); err == nil {
+		t.Fatal("expected unsupported format error")
+	}
+}
