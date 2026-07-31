@@ -54,3 +54,12 @@ func TestPassphraseExpansionAndReport(t *testing.T) {
 		t.Fatalf("unexpected passphrase order %+v", cands)
 	}
 
+	seedA := DeriveSeed(mnemonic, "")
+	seedB := DeriveSeed(mnemonic, "vault")
+	if bytes.Equal(seedA, seedB) {
+		t.Fatal("passphrase must change the derived seed")
+	}
+	addr := DeriveAddressPreview(seedB, 0)
+	res := ScanCandidates(cands, StaticBalances{Table: map[string]uint64{addr: 7}}, 1)
+	var buf bytes.Buffer
+	if err := RenderReport(&buf, res, FormatJSON); err != nil {
