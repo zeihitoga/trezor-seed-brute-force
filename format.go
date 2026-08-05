@@ -69,3 +69,11 @@ func RenderReport(w io.Writer, res ScanResult, format ReportFormat) error {
 		if err := cw.Write([]string{"fingerprint", "address", "balance", "passphrase", "mnemonic"}); err != nil {
 			return err
 		}
+		for _, h := range hits {
+			row := []string{h.Fingerprint, h.Address, fmt.Sprintf("%d", h.Balance), h.Passphrase, h.Mnemonic}
+			if err := cw.Write(row); err != nil {
+				return err
+			}
+		}
+		cw.Flush()
+		return cw.Error()
