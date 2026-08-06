@@ -77,3 +77,12 @@ func RenderReport(w io.Writer, res ScanResult, format ReportFormat) error {
 		}
 		cw.Flush()
 		return cw.Error()
+	case FormatText:
+		if _, err := fmt.Fprintf(w, "checked=%d derived=%d hits=%d\n", res.Checked, res.Derived, len(hits)); err != nil {
+			return err
+		}
+		for _, h := range hits {
+			line := fmt.Sprintf("hit fingerprint=%s address=%s balance=%d", h.Fingerprint, h.Address, h.Balance)
+			if h.Passphrase != "" {
+				line += fmt.Sprintf(" passphrase=%q", h.Passphrase)
+			}
