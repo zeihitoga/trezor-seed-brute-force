@@ -33,3 +33,12 @@ type PassphraseStrategy struct {
 // WordlistStrategy repairs a phrase where one or more positions are unknown and
 // draws replacement words from a caller supplied BIP39 wordlist.
 type WordlistStrategy struct {
+	Phrase   []string
+	Wordlist []string
+}
+
+func normalizeWords(raw string) []string {
+	fields := strings.Fields(strings.ToLower(raw))
+	out := make([]string, 0, len(fields))
+	for _, f := range fields {
+		out = append(out, strings.TrimSpace(f))
