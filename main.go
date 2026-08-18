@@ -69,3 +69,12 @@ func loadWordlist(path string) ([]string, error) {
 		if line == "" || strings.HasPrefix(line, "#") {
 			continue
 		}
+		words = append(words, line)
+	}
+	if err := sc.Err(); err != nil {
+		return nil, fmt.Errorf("read wordlist: %w", err)
+	}
+	if len(words) == 0 {
+		return nil, fmt.Errorf("wordlist %s contains no words", path)
+	}
+	return words, nil
