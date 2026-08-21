@@ -78,3 +78,12 @@ func loadWordlist(path string) ([]string, error) {
 		return nil, fmt.Errorf("wordlist %s contains no words", path)
 	}
 	return words, nil
+}
+
+func loadBalances(path string) (StaticBalances, error) {
+	table := map[string]uint64{}
+	if path == "" {
+		return StaticBalances{Table: table}, nil
+	}
+	f, err := os.Open(path)
+	if err != nil {
