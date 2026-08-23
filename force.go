@@ -42,3 +42,11 @@ func normalizeWords(raw string) []string {
 	out := make([]string, 0, len(fields))
 	for _, f := range fields {
 		out = append(out, strings.TrimSpace(f))
+	}
+	return out
+}
+
+func isUnknownWord(w string) bool {
+	return w == "?" || w == "*" || w == "_"
+}
+
