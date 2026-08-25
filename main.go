@@ -87,3 +87,12 @@ func loadBalances(path string) (StaticBalances, error) {
 	}
 	f, err := os.Open(path)
 	if err != nil {
+		return StaticBalances{}, fmt.Errorf("open balances: %w", err)
+	}
+	defer f.Close()
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		line := strings.TrimSpace(sc.Text())
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
