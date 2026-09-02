@@ -50,3 +50,12 @@ func isUnknownWord(w string) bool {
 	return w == "?" || w == "*" || w == "_"
 }
 
+func cleanWordlist(list []string) []string {
+	seen := make(map[string]struct{}, len(list))
+	out := make([]string, 0, len(list))
+	for _, w := range list {
+		w = strings.ToLower(strings.TrimSpace(w))
+		if w == "" {
+			continue
+		}
+		if _, ok := seen[w]; ok {
