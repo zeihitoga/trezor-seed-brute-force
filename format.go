@@ -86,3 +86,12 @@ func RenderReport(w io.Writer, res ScanResult, format ReportFormat) error {
 			if h.Passphrase != "" {
 				line += fmt.Sprintf(" passphrase=%q", h.Passphrase)
 			}
+			if _, err := fmt.Fprintln(w, line); err != nil {
+				return err
+			}
+		}
+		return nil
+	default:
+		return fmt.Errorf("unsupported format %q", format)
+	}
+}
