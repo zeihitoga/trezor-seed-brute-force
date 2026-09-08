@@ -59,3 +59,12 @@ func cleanWordlist(list []string) []string {
 			continue
 		}
 		if _, ok := seen[w]; ok {
+			continue
+		}
+		seen[w] = struct{}{}
+		out = append(out, w)
+	}
+	return out
+}
+
+// ExpandMask returns every mnemonic produced by filling each unknown slot of
