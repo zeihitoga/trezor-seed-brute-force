@@ -68,3 +68,11 @@ func cleanWordlist(list []string) []string {
 }
 
 // ExpandMask returns every mnemonic produced by filling each unknown slot of
+// the template with each word from the supplied wordlist.
+func (s MaskStrategy) ExpandMask() ([]Candidate, error) {
+	parts := normalizeWords(s.Template)
+	if len(parts) == 0 {
+		return nil, errors.New("mask template is empty")
+	}
+	words := cleanWordlist(s.Wordlist)
+	if len(words) == 0 {
