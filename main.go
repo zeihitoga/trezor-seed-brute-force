@@ -96,3 +96,12 @@ func loadBalances(path string) (StaticBalances, error) {
 		if line == "" || strings.HasPrefix(line, "#") {
 			continue
 		}
+		parts := strings.SplitN(line, ",", 2)
+		if len(parts) != 2 {
+			return StaticBalances{}, fmt.Errorf("malformed balance line %q", line)
+		}
+		var bal uint64
+		if _, err := fmt.Sscanf(strings.TrimSpace(parts[1]), "%d", &bal); err != nil {
+			return StaticBalances{}, fmt.Errorf("malformed balance value in %q", line)
+		}
+		table[strings.TrimSpace(parts[0])] = bal
