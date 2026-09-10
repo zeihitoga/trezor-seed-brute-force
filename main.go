@@ -105,3 +105,12 @@ func loadBalances(path string) (StaticBalances, error) {
 			return StaticBalances{}, fmt.Errorf("malformed balance value in %q", line)
 		}
 		table[strings.TrimSpace(parts[0])] = bal
+	}
+	if err := sc.Err(); err != nil {
+		return StaticBalances{}, fmt.Errorf("read balances: %w", err)
+	}
+	return StaticBalances{Table: table}, nil
+}
+
+func runMask(args []string, out *os.File) error {
+	fs := flag.NewFlagSet("mask", flag.ContinueOnError)
