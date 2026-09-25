@@ -123,3 +123,12 @@ func runMask(args []string, out *os.File) error {
 		return err
 	}
 	words, err := loadWordlist(*wordlist)
+	if err != nil {
+		return err
+	}
+	cands, err := MaskStrategy{Template: *template, Wordlist: words}.ExpandMask()
+	if err != nil {
+		return err
+	}
+	return finishScan(out, cands, *format, *addresses, *balances)
+}
