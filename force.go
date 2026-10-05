@@ -85,3 +85,12 @@ func (s MaskStrategy) ExpandMask() ([]Candidate, error) {
 		}
 	}
 	if len(slots) == 0 {
+		return []Candidate{{Mnemonic: strings.Join(parts, " ")}}, nil
+	}
+	if len(slots) > 4 {
+		return nil, fmt.Errorf("mask has %d unknown slots, at most 4 supported", len(slots))
+	}
+	total := 1
+	for range slots {
+		total *= len(words)
+	}
