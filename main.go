@@ -132,3 +132,12 @@ func runMask(args []string, out *os.File) error {
 	}
 	return finishScan(out, cands, *format, *addresses, *balances)
 }
+
+func runPassphrase(args []string, out *os.File) error {
+	fs := flag.NewFlagSet("passphrase", flag.ContinueOnError)
+	mnemonic := fs.String("mnemonic", "", "fixed mnemonic phrase")
+	wordlist := fs.String("wordlist", "", "path to a passphrase wordlist")
+	format := fs.String("format", "text", "report format: text, json or csv")
+	addresses := fs.Int("addresses", 1, "addresses derived per candidate")
+	balances := fs.String("balances", "", "optional address,balance fixture file")
+	if err := fs.Parse(args); err != nil {
