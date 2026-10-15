@@ -94,3 +94,12 @@ func (s MaskStrategy) ExpandMask() ([]Candidate, error) {
 	for range slots {
 		total *= len(words)
 	}
+	out := make([]Candidate, 0, total)
+	idx := make([]int, len(slots))
+	for {
+		cur := append([]string(nil), parts...)
+		for j, slot := range slots {
+			cur[slot] = words[idx[j]]
+		}
+		out = append(out, Candidate{Mnemonic: strings.Join(cur, " ")})
+		carry := len(slots) - 1
