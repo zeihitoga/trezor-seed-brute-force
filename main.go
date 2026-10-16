@@ -141,3 +141,12 @@ func runPassphrase(args []string, out *os.File) error {
 	addresses := fs.Int("addresses", 1, "addresses derived per candidate")
 	balances := fs.String("balances", "", "optional address,balance fixture file")
 	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	words, err := loadWordlist(*wordlist)
+	if err != nil {
+		return err
+	}
+	cands, err := PassphraseStrategy{Mnemonic: *mnemonic, Wordlist: words}.ExpandPassphrases()
+	if err != nil {
+		return err
