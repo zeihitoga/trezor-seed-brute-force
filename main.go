@@ -150,3 +150,11 @@ func runPassphrase(args []string, out *os.File) error {
 	cands, err := PassphraseStrategy{Mnemonic: *mnemonic, Wordlist: words}.ExpandPassphrases()
 	if err != nil {
 		return err
+	}
+	return finishScan(out, cands, *format, *addresses, *balances)
+}
+
+func runRepair(args []string, out *os.File) error {
+	fs := flag.NewFlagSet("repair", flag.ContinueOnError)
+	phrase := fs.String("phrase", "", "phrase with ? for unknown words")
+	wordlist := fs.String("wordlist", "", "path to a BIP39 wordlist")
