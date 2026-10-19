@@ -158,3 +158,12 @@ func runRepair(args []string, out *os.File) error {
 	fs := flag.NewFlagSet("repair", flag.ContinueOnError)
 	phrase := fs.String("phrase", "", "phrase with ? for unknown words")
 	wordlist := fs.String("wordlist", "", "path to a BIP39 wordlist")
+	format := fs.String("format", "text", "report format: text, json or csv")
+	addresses := fs.Int("addresses", 1, "addresses derived per candidate")
+	balances := fs.String("balances", "", "optional address,balance fixture file")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	words, err := loadWordlist(*wordlist)
+	if err != nil {
+		return err
