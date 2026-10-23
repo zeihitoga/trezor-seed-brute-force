@@ -167,3 +167,12 @@ func runRepair(args []string, out *os.File) error {
 	words, err := loadWordlist(*wordlist)
 	if err != nil {
 		return err
+	}
+	cands, err := WordlistStrategy{Phrase: strings.Fields(*phrase), Wordlist: words}.ExpandRepairs()
+	if err != nil {
+		return err
+	}
+	return finishScan(out, cands, *format, *addresses, *balances)
+}
+
+func runDerive(args []string, out *os.File) error {
