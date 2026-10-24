@@ -103,3 +103,11 @@ func (s MaskStrategy) ExpandMask() ([]Candidate, error) {
 		}
 		out = append(out, Candidate{Mnemonic: strings.Join(cur, " ")})
 		carry := len(slots) - 1
+		for carry >= 0 {
+			idx[carry]++
+			if idx[carry] < len(words) {
+				break
+			}
+			idx[carry] = 0
+			carry--
+		}
