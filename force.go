@@ -111,3 +111,12 @@ func (s MaskStrategy) ExpandMask() ([]Candidate, error) {
 			idx[carry] = 0
 			carry--
 		}
+		if carry < 0 {
+			break
+		}
+	}
+	return out, nil
+}
+
+// ExpandPassphrases pairs a fixed mnemonic with every passphrase candidate.
+func (s PassphraseStrategy) ExpandPassphrases() ([]Candidate, error) {
