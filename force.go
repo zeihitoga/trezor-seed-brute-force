@@ -120,3 +120,12 @@ func (s MaskStrategy) ExpandMask() ([]Candidate, error) {
 
 // ExpandPassphrases pairs a fixed mnemonic with every passphrase candidate.
 func (s PassphraseStrategy) ExpandPassphrases() ([]Candidate, error) {
+	mnemonic := strings.Join(normalizeWords(s.Mnemonic), " ")
+	if mnemonic == "" {
+		return nil, errors.New("passphrase strategy needs a mnemonic")
+	}
+	words := cleanWordlist(s.Wordlist)
+	if len(words) == 0 {
+		return nil, errors.New("passphrase strategy needs a non-empty wordlist")
+	}
+	out := make([]Candidate, 0, len(words)+1)
