@@ -176,3 +176,12 @@ func runRepair(args []string, out *os.File) error {
 }
 
 func runDerive(args []string, out *os.File) error {
+	fs := flag.NewFlagSet("derive", flag.ContinueOnError)
+	mnemonic := fs.String("mnemonic", "", "mnemonic phrase")
+	passphrase := fs.String("passphrase", "", "BIP39 passphrase")
+	addresses := fs.Int("addresses", 1, "addresses to preview")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if strings.TrimSpace(*mnemonic) == "" {
+		return errors.New("--mnemonic is required")
