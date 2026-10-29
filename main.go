@@ -185,3 +185,12 @@ func runDerive(args []string, out *os.File) error {
 	}
 	if strings.TrimSpace(*mnemonic) == "" {
 		return errors.New("--mnemonic is required")
+	}
+	if err := ValidateMnemonicShape(*mnemonic); err != nil {
+		return err
+	}
+	if !ValidUTF8(*passphrase) {
+		return errors.New("passphrase is not valid UTF-8")
+	}
+	seed := DeriveSeed(*mnemonic, *passphrase)
+	fmt.Fprintf(out, "fingerprint=%s\n", SeedFingerprint(seed))
