@@ -129,3 +129,11 @@ func (s PassphraseStrategy) ExpandPassphrases() ([]Candidate, error) {
 		return nil, errors.New("passphrase strategy needs a non-empty wordlist")
 	}
 	out := make([]Candidate, 0, len(words)+1)
+	out = append(out, Candidate{Mnemonic: mnemonic, Passphrase: ""})
+	for _, w := range words {
+		out = append(out, Candidate{Mnemonic: mnemonic, Passphrase: w})
+	}
+	return out, nil
+}
+
+// ExpandRepairs fills unknown phrase positions from the wordlist and returns
