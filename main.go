@@ -203,3 +203,12 @@ func runDerive(args []string, out *os.File) error {
 func finishScan(out *os.File, cands []Candidate, format string, addresses int, balancesPath string) error {
 	parsed, err := ParseReportFormat(format)
 	if err != nil {
+		return err
+	}
+	src, err := loadBalances(balancesPath)
+	if err != nil {
+		return err
+	}
+	res := ScanCandidates(cands, src, addresses)
+	return RenderReport(out, res, parsed)
+}
