@@ -194,3 +194,12 @@ func runDerive(args []string, out *os.File) error {
 	}
 	seed := DeriveSeed(*mnemonic, *passphrase)
 	fmt.Fprintf(out, "fingerprint=%s\n", SeedFingerprint(seed))
+	for _, addr := range DeriveAddresses(seed, *addresses) {
+		fmt.Fprintf(out, "address=%s\n", addr)
+	}
+	return nil
+}
+
+func finishScan(out *os.File, cands []Candidate, format string, addresses int, balancesPath string) error {
+	parsed, err := ParseReportFormat(format)
+	if err != nil {
