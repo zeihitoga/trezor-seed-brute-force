@@ -137,3 +137,12 @@ func (s PassphraseStrategy) ExpandPassphrases() ([]Candidate, error) {
 }
 
 // ExpandRepairs fills unknown phrase positions from the wordlist and returns
+// the resulting candidate mnemonics in deterministic order.
+func (s WordlistStrategy) ExpandRepairs() ([]Candidate, error) {
+	parts := normalizeWords(strings.Join(s.Phrase, " "))
+	if len(parts) == 0 {
+		return nil, errors.New("wordlist strategy needs a phrase")
+	}
+	words := cleanWordlist(s.Wordlist)
+	if len(words) == 0 {
+		return nil, errors.New("wordlist strategy needs a non-empty wordlist")
