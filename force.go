@@ -146,3 +146,12 @@ func (s WordlistStrategy) ExpandRepairs() ([]Candidate, error) {
 	words := cleanWordlist(s.Wordlist)
 	if len(words) == 0 {
 		return nil, errors.New("wordlist strategy needs a non-empty wordlist")
+	}
+	slots := make([]int, 0, len(parts))
+	for i, p := range parts {
+		if isUnknownWord(p) {
+			slots = append(slots, i)
+		}
+	}
+	if len(slots) == 0 {
+		return []Candidate{{Mnemonic: strings.Join(parts, " ")}}, nil
