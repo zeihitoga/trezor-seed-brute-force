@@ -155,3 +155,12 @@ func (s WordlistStrategy) ExpandRepairs() ([]Candidate, error) {
 	}
 	if len(slots) == 0 {
 		return []Candidate{{Mnemonic: strings.Join(parts, " ")}}, nil
+	}
+	if len(slots) > 4 {
+		return nil, fmt.Errorf("phrase has %d unknown slots, at most 4 supported", len(slots))
+	}
+	out := make([]Candidate, 0, len(words))
+	idx := make([]int, len(slots))
+	for {
+		cur := append([]string(nil), parts...)
+		for j, slot := range slots {
