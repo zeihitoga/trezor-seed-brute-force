@@ -164,3 +164,11 @@ func (s WordlistStrategy) ExpandRepairs() ([]Candidate, error) {
 	for {
 		cur := append([]string(nil), parts...)
 		for j, slot := range slots {
+			cur[slot] = words[idx[j]]
+		}
+		out = append(out, Candidate{Mnemonic: strings.Join(cur, " ")})
+		carry := len(slots) - 1
+		for carry >= 0 {
+			idx[carry]++
+			if idx[carry] < len(words) {
+				break
