@@ -172,3 +172,12 @@ func (s WordlistStrategy) ExpandRepairs() ([]Candidate, error) {
 			idx[carry]++
 			if idx[carry] < len(words) {
 				break
+			}
+			idx[carry] = 0
+			carry--
+		}
+		if carry < 0 {
+			break
+		}
+	}
+	return out, nil
