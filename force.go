@@ -181,3 +181,12 @@ func (s WordlistStrategy) ExpandRepairs() ([]Candidate, error) {
 		}
 	}
 	return out, nil
+}
+
+// NormalizeMnemonic applies BIP39 normalization: NFKD-style whitespace folding
+// and lower casing, which is what Trezor expects for seed derivation.
+func NormalizeMnemonic(m string) string {
+	return strings.Join(normalizeWords(m), " ")
+}
+
+// ValidateMnemonicShape rejects phrases whose word count is not one of the
