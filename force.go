@@ -190,3 +190,12 @@ func NormalizeMnemonic(m string) string {
 }
 
 // ValidateMnemonicShape rejects phrases whose word count is not one of the
+// BIP39 lengths. It does not check the checksum, since brute force candidates
+// are frequently partial.
+func ValidateMnemonicShape(m string) error {
+	n := len(normalizeWords(m))
+	switch n {
+	case 12, 15, 18, 21, 24:
+		return nil
+	default:
+		return fmt.Errorf("mnemonic has %d words, expected 12, 15, 18, 21 or 24", n)
