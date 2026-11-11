@@ -199,3 +199,11 @@ func ValidateMnemonicShape(m string) error {
 		return nil
 	default:
 		return fmt.Errorf("mnemonic has %d words, expected 12, 15, 18, 21 or 24", n)
+	}
+}
+
+func pbkdf2SHA512(password, salt []byte, iter, keyLen int) []byte {
+	prf := hmac.New(sha512.New, password)
+	hashLen := prf.Size()
+	blocks := (keyLen + hashLen - 1) / hashLen
+	out := make([]byte, 0, blocks*hashLen)
