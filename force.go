@@ -216,3 +216,12 @@ func pbkdf2SHA512(password, salt []byte, iter, keyLen int) []byte {
 		u := prf.Sum(nil)
 		t := append([]byte(nil), u...)
 		for i := 1; i < iter; i++ {
+			prf.Reset()
+			prf.Write(u)
+			u = prf.Sum(u[:0])
+			for j := range t {
+				t[j] ^= u[j]
+			}
+		}
+		out = append(out, t...)
+	}
