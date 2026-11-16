@@ -225,3 +225,11 @@ func pbkdf2SHA512(password, salt []byte, iter, keyLen int) []byte {
 		}
 		out = append(out, t...)
 	}
+	return out[:keyLen]
+}
+
+// DeriveSeed computes the 64 byte BIP39 seed for a mnemonic/passphrase pair.
+func DeriveSeed(mnemonic, passphrase string) []byte {
+	m := NormalizeMnemonic(mnemonic)
+	salt := "mnemonic" + passphrase
+	return pbkdf2SHA512([]byte(m), []byte(salt), 2048, 64)
