@@ -233,3 +233,12 @@ func DeriveSeed(mnemonic, passphrase string) []byte {
 	m := NormalizeMnemonic(mnemonic)
 	salt := "mnemonic" + passphrase
 	return pbkdf2SHA512([]byte(m), []byte(salt), 2048, 64)
+}
+
+// SeedFingerprint is a short, stable identifier for a derived seed. It is used
+// in reports instead of printing raw seed material.
+func SeedFingerprint(seed []byte) string {
+	sum := sha256.Sum256(seed)
+	return fmt.Sprintf("%x", sum[:8])
+}
+
