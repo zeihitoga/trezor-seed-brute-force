@@ -242,3 +242,12 @@ func SeedFingerprint(seed []byte) string {
 	return fmt.Sprintf("%x", sum[:8])
 }
 
+// DeriveAddressPreview produces deterministic pseudo addresses from a seed so
+// the scanner can be exercised offline without any network dependency. Each
+// index mimics a receive-chain derivation step.
+func DeriveAddressPreview(seed []byte, index int) string {
+	mac := hmac.New(sha256.New, seed)
+	mac.Write([]byte("trezor-seed-preview"))
+	var b [4]byte
+	binary.BigEndian.PutUint32(b[:], uint32(index))
+	mac.Write(b[:])
