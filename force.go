@@ -251,3 +251,12 @@ func DeriveAddressPreview(seed []byte, index int) string {
 	var b [4]byte
 	binary.BigEndian.PutUint32(b[:], uint32(index))
 	mac.Write(b[:])
+	sum := mac.Sum(nil)
+	return "ts1" + fmt.Sprintf("%x", sum[:10])
+}
+
+// DeriveAddresses returns count preview addresses for a seed.
+func DeriveAddresses(seed []byte, count int) []string {
+	if count < 1 {
+		count = 1
+	}
