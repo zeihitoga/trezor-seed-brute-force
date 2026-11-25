@@ -268,3 +268,12 @@ func DeriveAddresses(seed []byte, count int) []string {
 }
 
 // BalanceSource reports a balance for an address. Implementations may be
+// offline fixtures or a user supplied lookup table.
+type BalanceSource interface {
+	Balance(address string) (uint64, error)
+}
+
+// StaticBalances is an in-memory balance table keyed by address.
+type StaticBalances struct {
+	Table map[string]uint64
+}
