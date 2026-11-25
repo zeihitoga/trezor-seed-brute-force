@@ -260,3 +260,11 @@ func DeriveAddresses(seed []byte, count int) []string {
 	if count < 1 {
 		count = 1
 	}
+	out := make([]string, 0, count)
+	for i := 0; i < count; i++ {
+		out = append(out, DeriveAddressPreview(seed, i))
+	}
+	return out
+}
+
+// BalanceSource reports a balance for an address. Implementations may be
