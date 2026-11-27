@@ -277,3 +277,12 @@ type BalanceSource interface {
 type StaticBalances struct {
 	Table map[string]uint64
 }
+
+// Balance implements BalanceSource.
+func (s StaticBalances) Balance(address string) (uint64, error) {
+	if s.Table == nil {
+		return 0, nil
+	}
+	return s.Table[address], nil
+}
+
