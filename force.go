@@ -286,3 +286,11 @@ func (s StaticBalances) Balance(address string) (uint64, error) {
 	return s.Table[address], nil
 }
 
+// Hit records a candidate whose derived address carries a non-zero balance.
+type Hit struct {
+	Mnemonic    string
+	Passphrase  string
+	Address     string
+	Balance     uint64
+	Fingerprint string
+}
