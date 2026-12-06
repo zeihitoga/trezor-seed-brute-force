@@ -294,3 +294,12 @@ type Hit struct {
 	Balance     uint64
 	Fingerprint string
 }
+
+// ScanResult aggregates the outcome of scanning a candidate batch.
+type ScanResult struct {
+	Checked int
+	Derived int
+	Hits    []Hit
+}
+
+// ScanCandidates derives addresses for every candidate and checks them against
