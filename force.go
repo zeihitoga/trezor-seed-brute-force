@@ -303,3 +303,12 @@ type ScanResult struct {
 }
 
 // ScanCandidates derives addresses for every candidate and checks them against
+// the balance source. It never stops early so the caller sees a full report.
+func ScanCandidates(cands []Candidate, src BalanceSource, addressesPerSeed int) ScanResult {
+	res := ScanResult{}
+	if addressesPerSeed < 1 {
+		addressesPerSeed = 1
+	}
+	for _, c := range cands {
+		res.Checked++
+		seed := DeriveSeed(c.Mnemonic, c.Passphrase)
