@@ -312,3 +312,12 @@ func ScanCandidates(cands []Candidate, src BalanceSource, addressesPerSeed int) 
 	for _, c := range cands {
 		res.Checked++
 		seed := DeriveSeed(c.Mnemonic, c.Passphrase)
+		fp := SeedFingerprint(seed)
+		for _, addr := range DeriveAddresses(seed, addressesPerSeed) {
+			res.Derived++
+			bal, err := src.Balance(addr)
+			if err != nil {
+				continue
+			}
+			if bal > 0 {
+				res.Hits = append(res.Hits, Hit{
