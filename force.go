@@ -321,3 +321,11 @@ func ScanCandidates(cands []Candidate, src BalanceSource, addressesPerSeed int) 
 			}
 			if bal > 0 {
 				res.Hits = append(res.Hits, Hit{
+					Mnemonic:    c.Mnemonic,
+					Passphrase:  c.Passphrase,
+					Address:     addr,
+					Balance:     bal,
+					Fingerprint: fp,
+				})
+			}
+		}
