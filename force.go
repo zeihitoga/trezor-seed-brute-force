@@ -329,3 +329,12 @@ func ScanCandidates(cands []Candidate, src BalanceSource, addressesPerSeed int) 
 				})
 			}
 		}
+	}
+	return res
+}
+
+// ValidUTF8 reports whether a passphrase candidate is well formed UTF-8. BIP39
+// passphrases are arbitrary strings, so this guards against corrupted input.
+func ValidUTF8(s string) bool {
+	return utf8.ValidString(s)
+}
